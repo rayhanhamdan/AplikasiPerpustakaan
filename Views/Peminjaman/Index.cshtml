@@ -1,0 +1,58 @@
+﻿@model IEnumerable<AplikasiPerpustakaan.Models.Peminjaman>
+
+<h3 class="fw-bold mb-4">🔄 Data Peminjaman</h3>
+
+<a asp-action="Create" class="btn btn-primary mb-3">
+    + Tambah Peminjaman
+</a>
+
+<table class="table table-bordered table-hover bg-white shadow-sm">
+    <thead class="table-light">
+        <tr>
+            <th>Anggota</th>
+            <th>Buku</th>
+            <th>Tgl Pinjam</th>
+            <th>Tgl Kembali</th>
+            <th>Status</th>
+            <th width="140">Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Anggota?.Nama</td>
+                <td>@p.Buku?.Judul</td>
+                <td>@p.TanggalPinjam.ToShortDateString()</td>
+                <td>@(p.TanggalKembali?.ToShortDateString() ?? "-")</td>
+                <td>
+                    @if (p.Status == "Dipinjam")
+                    {
+                        <span class="badge bg-warning text-dark">Dipinjam</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-success">Dikembalikan</span>
+                    }
+                </td>
+                <td>
+                    @if (p.Status == "Dipinjam")
+                    {
+                        <form asp-action="Kembalikan"
+                              asp-route-id="@p.Id"
+                              method="post"
+                              style="display:inline">
+                            <button type="submit" class="btn btn-sm btn-success">
+                                Kembalikan
+                            </button>
+                        </form>
+                    }
+                    else
+                    {
+                        <span class="text-muted">-</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,17 @@
+﻿@model AplikasiPerpustakaan.Models.Buku
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h4>Tambah Buku</h4>
+
+<form asp-action="Create" method="post">
+    <input asp-for="Judul" class="form-control mb-2" placeholder="Judul Buku" />
+    <input asp-for="Penulis" class="form-control mb-2" placeholder="Penulis" />
+    <input asp-for="Tahun" class="form-control mb-2" placeholder="Tahun" />
+    <input asp-for="Stok" class="form-control mb-3" placeholder="Stok" />
+
+    <button type="submit" class="btn btn-primary">Simpan</button>
+    <a asp-action="Index" class="btn btn-secondary">Kembali</a>
+</form>

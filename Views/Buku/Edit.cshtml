@@ -1,0 +1,19 @@
+﻿@model AplikasiPerpustakaan.Models.Buku
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h4>Edit Buku</h4>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <input asp-for="Judul" class="form-control mb-2" />
+    <input asp-for="Penulis" class="form-control mb-2" />
+    <input asp-for="Tahun" class="form-control mb-2" />
+    <input asp-for="Stok" class="form-control mb-3" />
+
+    <button type="submit" class="btn btn-warning">Update</button>
+    <a asp-action="Index" class="btn btn-secondary">Kembali</a>
+</form>

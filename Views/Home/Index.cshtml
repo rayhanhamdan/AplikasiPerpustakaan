@@ -1,0 +1,127 @@
+﻿@model List<AplikasiPerpustakaan.Models.Buku>
+@{
+    ViewData["Title"] = "Beranda";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- HERO -->
+<section class="hero-section mb-5">
+    <div class="container text-center text-white">
+        <h1 class="fw-bold display-5">Perpustakaan Digital Modern</h1>
+        <p class="lead">
+            Sistem manajemen perpustakaan berbasis web yang cepat dan mudah digunakan
+        </p>
+            
+
+  </div>
+</section>
+
+<!-- FITUR UTAMA -->
+<div class="base-box mb-5 home-main-box">
+
+
+    <h2 class="fw-bold mb-2">Perpustakaan Digital Modern</h2>
+    <p class="text-muted mb-4">
+        Sistem manajemen perpustakaan berbasis web yang cepat dan mudah digunakan
+    </p>
+
+    <div class="row g-3">
+
+        <div class="col-md-3 col-6">
+            <a asp-controller="Buku" asp-action="Index" class="action-box">
+                <div class="action-box-icon">📚</div>
+                <div class="action-box-title">Jelajahi Koleksi</div>
+            </a>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <a asp-controller="Buku" asp-action="Index" class="action-box">
+                <div class="action-box-icon">📖</div>
+                <div class="action-box-title">Lihat Buku</div>
+            </a>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <a asp-controller="Anggota" asp-action="Index" class="action-box">
+                <div class="action-box-icon">👥</div>
+                <div class="action-box-title">Data Anggota</div>
+            </a>
+        </div>
+
+        <div class="col-md-3 col-6">
+            <a asp-controller="Peminjaman" asp-action="Index" class="action-box">
+                <div class="action-box-icon">🔄</div>
+                <div class="action-box-title">Data Peminjaman</div>
+            </a>
+        </div>
+
+    </div>
+
+</div>
+<div class="row g-4 mb-5">
+
+    <div class="col-md-3 col-6">
+        <div class="base-box stat-box">
+            <h2>@ViewBag.TotalBuku</h2>
+            <p class="text-muted mb-0">Total Buku</p>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+        <div class="base-box stat-box">
+            <h2>@ViewBag.TotalAnggota</h2>
+            <p class="text-muted mb-0">Anggota</p>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+        <div class="base-box stat-box">
+            <h2>@ViewBag.Dipinjam</h2>
+            <p class="text-muted mb-0">Sedang Dipinjam</p>
+        </div>
+    </div>
+
+    <div class="col-md-3 col-6">
+        <div class="base-box stat-box">
+            <h2>@ViewBag.Dikembalikan</h2>
+            <p class="text-muted mb-0">Sudah Dikembalikan</p>
+        </div>
+    </div>
+
+</div>
+
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script>
+        // Grafik Buku
+        new Chart(document.getElementById('chartBuku'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Buku Tersedia', 'Buku Dipinjam'],
+                datasets: [{
+                    data: [
+                        @ViewBag.BukuTersedia,
+                        @ViewBag.BukuDipinjam
+                    ]
+                }]
+            }
+        });
+
+        // Grafik Peminjaman
+        new Chart(document.getElementById('chartPeminjaman'), {
+            type: 'bar',
+            data: {
+                labels: ['Total Buku', 'Total Anggota', 'Total Peminjaman'],
+                datasets: [{
+                    data: [
+                        @ViewBag.TotalBuku,
+                        @ViewBag.TotalAnggota,
+                        @ViewBag.TotalPeminjaman
+                    ]
+                }]
+            }
+        });
+    </script>
+}

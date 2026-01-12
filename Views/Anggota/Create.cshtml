@@ -1,0 +1,23 @@
+﻿@model AplikasiPerpustakaan.Models.Anggota
+
+<h3>Tambah Anggota</h3>
+
+<form asp-action="Create" method="post">
+    <div class="mb-3">
+        <label>Nama</label>
+        <input asp-for="Nama" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>No HP</label>
+        <input asp-for="NoHp" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Simpan</button>
+    <a asp-action="Index" class="btn btn-secondary">Kembali</a>
+</form>
